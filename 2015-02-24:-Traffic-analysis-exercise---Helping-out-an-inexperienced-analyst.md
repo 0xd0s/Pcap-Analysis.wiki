@@ -15,7 +15,7 @@ In order to understand what is going on in this pcap I started by looking at the
 ![image](https://user-images.githubusercontent.com/101422939/158676803-9afaba8d-3e7f-4356-b6d2-8a2fef5cd5b3.png)
 Filtering on HTTP we can see pretty quickly that someone visited mpzfprxfdn.serveftp[.]com with a GET request.
 ![image](https://user-images.githubusercontent.com/101422939/158679658-686adaac-7d87-4a26-a2b6-a7f1d26ffdfa.png)
-If we following the TCP stream a HTTP response with a content-type of "application/x-shockwave-flash"
+If we following the TCP stream we see a HTTP response with a content-type of "application/x-shockwave-flash"
 ![image](https://user-images.githubusercontent.com/101422939/158682608-f1a82f3f-85f3-4e49-a550-1336ecf03e5f.png)
 Lets download the file to verify the file type and to run the hashes through VirusTotal. In the below screenshot you can see that other files were downloaded from the ftp server. 
 ![image](https://user-images.githubusercontent.com/101422939/158683714-e6231749-95de-4f76-9fc4-3feb44851392.png)
