@@ -1,6 +1,5 @@
 [2015-02-24: Traffic analysis exercise - Helping out an inexperienced analyst](https://www.malware-traffic-analysis.net/2015/02/24/index.html)
 
-### Objectives
 1. Date and time of the activity<br/>
 **From 201502-24 0404 to 2015-02-24 0407.**
 2. IP address of the associated desktop (or laptop) computer<br/>
