@@ -5,6 +5,7 @@ https://www.malware-traffic-analysis.net/2022/01/07/index.html
  - Write exec summary
  - find out how 192.168.1.216 start communicating with malicious IP. 
  - Clean up IOCs
+ - Run pcap through Security Onion for additional details. 
 
 
 SCENARIO
