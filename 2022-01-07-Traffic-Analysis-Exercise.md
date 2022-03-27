@@ -1,10 +1,5 @@
 https://www.malware-traffic-analysis.net/2022/01/07/index.html
 
-### In Progress
-#### To do
- - Run pcap through Security Onion for additional details. 
-
-
 SCENARIO
 
 LAN segment data:
@@ -29,7 +24,7 @@ TASK
 ***
 
 ## Executive Summary
-192.168.1.216 started communicating with 2.56.57.108 around 01/07/2022 at 1607. This IP delivered DLL files that were obfuscated as jgp files. Eventually data was exfiltrated from internal IP 192.168.1.216. This appears to be a variant of Arkei malware.
+192.168.1.216 started communicating with 2.56.57.108 around 1607 on 01/07/2022. This IP delivered DLL files that were obfuscated as jgp files. Eventually data was exfiltrated from internal IP 192.168.1.216. This appears to be a variant of Arkei malware.
 
 ## Details
 Hostname: DESKTOP-GXNYNO2<20><br/>
@@ -45,7 +40,7 @@ Malicious IP 2.56.57.108 (Arkei Variants)<br/>
 
 DLL's obfuscated as jpg files<br/>
 ![hashes](https://user-images.githubusercontent.com/101422939/160301353-6d3b861c-6ec6-4d87-9678-5912ccb9b171.png)
- - These are legit files. However, the fact that they are obfuscated as jgp files is suspicious. 
+ - These are legit files. However, the fact that they are appear as jgp files is suspicious. 
 
 Data exiltrated via zip file<br/>
 ![exfil](https://user-images.githubusercontent.com/101422939/160190098-a3bd7545-9092-47bd-bc50-9d9833ccccab.png)
@@ -63,9 +58,7 @@ As you can see below 2.56.57.108 is blacklisted by VT and associated with Arkei 
 ![VTCommunity](https://user-images.githubusercontent.com/101422939/160186584-aaa18c53-40e3-48c5-b76f-a02623f8385b.png)
 
 
-I used the following link to research Arkei Variants. https://www.dshield.org/forums/diary/Arkei+Variants+From+Vidar+to+Mars+Stealer/28468/. According to this link we should expect to see
-1. obfuscated DLL's
-2. Data exfiltration 
+I used the following link to research Arkei Variants. https://www.dshield.org/forums/diary/Arkei+Variants+From+Vidar+to+Mars+Stealer/28468/. According to this link we should expect to see obfuscated DLL files and data exfiltration 
 
 Below you can see the DLL's being obfuscated as jpg files.
 ![jpeg](https://user-images.githubusercontent.com/101422939/160187115-7f1a7f83-d641-4cb3-8807-d07c721e78e9.png)
@@ -75,5 +68,13 @@ Below you can see a zip file was sent from 192.168.1.216 to 2.56.57.107
 If we export the osk file and unzip we can see a password.txt among other files. 
 ![exfil](https://user-images.githubusercontent.com/101422939/160190098-a3bd7545-9092-47bd-bc50-9d9833ccccab.png)
 
-In summary, 192.168.1.216 was infected with Arkei and had data exfiltrated.
+In summary, 192.168.1.216 was infected with an Arkei malware and had data exfiltrated.
+
+### Security Onion
+In this section I am going to import the pcap into Security Onion to, hopefully, verify my findings. Below you can see the command to import the pcap and the link Security Onion provides to start investigating. 
+![so-import-pcap](https://user-images.githubusercontent.com/101422939/160305749-4c9b93eb-8c7c-46f1-bb67-40affce2e6c2.png)
+After following the link so-import-pcap provides I can see the Hunt page in Security Onion.
+![hunt](https://user-images.githubusercontent.com/101422939/160305794-2500aeb5-62b6-4ba3-ae0d-8fc9082cdcba.png)
+If we add rule.name to our search criteria we can see a rule match for "ET MALWARE Vidar/Arkei/Megumin/Oski Stealer HTTP POST Pattern." So this is indeed a variant of Arkei, specifically Oski Stealer. This verifies our findings above. 
+![malware](https://user-images.githubusercontent.com/101422939/160305901-46ff8043-5b3b-4fb6-9e3e-cac0f400cd44.png)
 
