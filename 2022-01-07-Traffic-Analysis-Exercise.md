@@ -2,9 +2,6 @@ https://www.malware-traffic-analysis.net/2022/01/07/index.html
 
 ### In Progress
 #### To do
- - Write exec summary
- - find out how 192.168.1.216 start communicating with malicious IP. 
- - Clean up IOCs
  - Run pcap through Security Onion for additional details. 
 
 
@@ -32,6 +29,7 @@ TASK
 ***
 
 ## Executive Summary
+192.168.1.216 started communicating with 2.56.57.108 around 01/07/2022 at 1607. This IP delivered DLL files that were obfuscated as jgp files. Eventually data was exfiltrated from internal IP 192.168.1.216. This appears to be a variant of Arkei malware.
 
 ## Details
 Hostname: DESKTOP-GXNYNO2<20><br/>
@@ -43,10 +41,14 @@ Windows User Account Name: steve.smith<br/>
 
 ## IOCs
 Malicious IP 2.56.57.108 (Arkei Variants)<br/>
+ - https://www.virustotal.com/gui/ip-address/2.56.57.108/community<br/>
+
 DLL's obfuscated as jpg files<br/>
+![hashes](https://user-images.githubusercontent.com/101422939/160301353-6d3b861c-6ec6-4d87-9678-5912ccb9b171.png)
+ - These are legit files. However, the fact that they are obfuscated as jgp files is suspicious. 
+
 Data exiltrated via zip file<br/>
-
-
+![exfil](https://user-images.githubusercontent.com/101422939/160190098-a3bd7545-9092-47bd-bc50-9d9833ccccab.png)
 
 ## Investigation
 Start by looking at the endpoints and sort by the largest amount of bytes. This will tell me who the talkers are and who is sending/receiving the most data.
